@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Future Doctor Amandeep Kaur!</title>
+  <style>
+    body {
+      background: linear-gradient(to top right, #87cefa, #ffe4e1);
+      overflow: hidden;
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      position: relative;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff3366;
+      margin-top: 20px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px #fff;
+      z-index: 1;
+      position: relative;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 80px;
+      height: 100px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      text-align: center;
+      line-height: 100px;
+      color: white;
+      font-weight: bold;
+      animation: float 10s infinite ease-in-out;
+    }
+
+    .string {
+      position: absolute;
+      width: 2px;
+      height: 60px;
+      background-color: #888;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -60px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0.8; }
+      50% { transform: translateY(30vh) translateX(20px); opacity: 1; }
+      100% { transform: translateY(-120px) translateX(-20px); opacity: 0.8; }
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background-color: rgba(0,0,0,0.2);
+    }
+
+    .final-message {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 2.8em;
+      color: #ffd700;
+      text-shadow: 3px 3px 10px #ff1493;
+      display: none;
+    }
+
+    .miss-you-btn {
+      position: absolute;
+      bottom: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #000;
+      border: none;
+      color: white;
+      font-size: 1.3em;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff1493;
+      display: none;
+      transition: background 0.3s ease;
+    }
+
+    .miss-you-btn:hover {
+      background-color: #ff1493;
+    }
+  </style>
+</head>
+<body>
+  <h1>We All Are Wishing You a Happy Birthday!</h1>
+
+  <div class="balloon" style="left:10%; background-color:#ff6666;">stuti<div class="string"></div></div>
+  <div class="balloon" style="left:25%; background-color:#ffcc66;">gurwinder<div class="string"></div></div>
+  <div class="balloon" style="left:40%; background-color:#66ccff;">deepti<div class="string"></div></div>
+  <div class="balloon" style="left:55%; background-color:#99ff99;">Sneha<div class="string"></div></div>
+  <div class="balloon" style="left:70%; background-color:#cc99ff;">samikshah<div class="string"></div></div>
+  <div class="balloon" style="left:85%; background-color:#ff99cc;">kajal<div class="string"></div></div>
+
+  <canvas id="fireworks"></canvas>
+  <div class="final-message">🎉 Happy Birthday Future Doctor Amandeep Kaur! 🎉</div>
+  <button class="miss-you-btn" id="missButton">Next page<br> Click here </button>
+
+  <script>
+    const balloons = document.querySelectorAll(".balloon");
+    const button = document.getElementById("missButton");
+
+    balloons.forEach(balloon => {
+      const duration = 8 + Math.random() * 5;
+      const delay = Math.random() * 5;
+      balloon.style.animationDuration = duration + "s";
+      balloon.style.animationDelay = delay + "s";
+    });
+
+    // Stop balloons and trigger fireworks
+    setTimeout(() => {
+      balloons.forEach(balloon => {
+        balloon.style.animationPlayState = 'paused';
+        balloon.style.opacity = '0';
+      });
+      startFireworks();
+    }, 10000); // 10 seconds
+
+    // Fireworks animation
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function startFireworks() {
+      canvas.style.display = 'block';
+      const message = document.querySelector(".final-message");
+      message.style.display = 'block';
+      button.style.display = 'block';
+
+      let particles = [];
+
+      function randomColor() {
+        const colors = ['#ff0', '#f0f', '#0ff', '#ff4500', '#00ff7f', '#ff69b4'];
+        return colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      function createExplosion(x, y) {
+        for (let i = 0; i < 100; i++) {
+          particles.push({
+            x,
+            y,
+            r: Math.random() * 3 + 1,
+            dx: (Math.random() - 0.5) * 6,
+            dy: (Math.random() - 0.5) * 6,
+            color: randomColor(),
+            life: 100
+          });
+        }
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          p.x += p.dx;
+          p.y += p.dy;
+          p.life--;
+          if (p.life <= 0) particles.splice(i, 1);
+        });
+        if (Math.random() < 0.05) {
+          createExplosion(Math.random() * canvas.width, Math.random() * canvas.height / 2);
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    }
+
+    // Redirect to review page
+    button.addEventListener('click', () => {
+      window.location.href = "security.html";
+    });
+  </script>
+</body>
+</html>

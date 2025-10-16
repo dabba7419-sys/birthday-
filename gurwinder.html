@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>favorite teacher:</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  body {
+    background-image: url('background.jpg'); /* Replace with your image file */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .center-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 2em;
+    text-shadow: 1px 1px 4px black;
+    text-align: center;
+  }
+  .back-button {
+    position: fixed;
+    background-color: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1em;
+    border-radius: 5px;
+  }
+  .back-bottom {
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .back-topright {
+    top: 20px;
+    right: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top right button opens a new page -->
+<button class="back-button back-topright" onclick="window.open('ll.html', '_blank')">click here<br> to go back<br> and enter another<br> friend name</button>
+
+<!-- Centered content -->
+<div class="center-content">
+  Happy Birthday Amandeeep kaur<br> How are you? I hope you’re doing well.<br> What are you up to these days? <br>Honestly, I’ve missed you a lot since <br>the day you took your TC and left school. <br>But I can never forget the days we spent together at school.<br> your - gurwinder
+</div>
+
+<!-- Bottom center button opens same new page -->
+<button class="back-button back-bottom" onclick="window.open('ll.html', '_blank')">click here<br> to go back<br> and enter another<br> friend name</button>
+
+</body>
+</html>

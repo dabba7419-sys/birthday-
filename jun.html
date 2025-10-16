@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floating Two Window Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      background: url('ol.jpg') no-repeat center center/cover;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    @keyframes floatEffect {
+      0% { transform: translateY(0px) translateX(0px); }
+      25% { transform: translateY(-5px) translateX(3px); }
+      50% { transform: translateY(0px) translateX(-3px); }
+      75% { transform: translateY(5px) translateX(2px); }
+      100% { transform: translateY(0px) translateX(0px); }
+    }
+
+    .half {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+      background-color: rgba(0, 0, 0, 0.45);
+      text-align: center;
+      animation: floatEffect 4s ease-in-out infinite;
+      border-radius: 8px;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .half:hover {
+      background-color: rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      max-width: 80%;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .left-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .right-btn {
+      background-color: #2196F3;
+      color: white;
+    }
+
+    .center-btn {
+      background-color: #f39c12;
+      color: white;
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="half left">
+    <h1> Deepika mam.</h1>
+    <button class="left-btn" onclick="location.href='teacher.html'">click here</button>
+  </div>
+
+  <div class="half right">
+    <h1>Gurdeep mam.</h1>
+    <button class="right-btn" onclick="location.href='greeting.html'">click here</button>
+  </div>
+
+  <button class="center-btn" onclick="location.href='ll.html'">NEXT PAGE<br>Click Here</button>
+</body>
+</html>

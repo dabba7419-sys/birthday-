@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>security question </title>
+<style>
+  /* Background image */
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('mm.webp'); /* Local background image file */
+    background-size: cover; /* Cover entire viewport */
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Container for central security check */
+  .container {
+    position: relative;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    background-color:pink; /* Slight transparency for readability */
+    text-align: center;
+    width: 300px;
+    z-index: 2;
+  }
+
+  /* Left and right containers */
+  .side-container {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    background-color:pink;
+    width: 180px;
+    text-align: center;
+    z-index: 1;
+  }
+  .left-container {
+    left: 20px;
+  }
+  
+  }
+
+  /* Shared button style */
+  button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #0056b3;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  button:hover {
+    background-color: #003d80;
+  }
+  input[type="text"] {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .message {
+    margin-top: 15px;
+    font-weight: bold;
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<!-- Left side "Student Wishing You" container -->
+<div class="side-container left-container">
+  <h3>Names of student<br> which are wishing you<br> happy birthday </h3>
+  <button onclick="window.open('https://example.com/leftpage.html', '_blank')">Click Me</button>
+</div>
+
+<!-- Center security check container -->
+<div class="container">
+  <h2>YOU WANT TO KNOW</h2>
+  <p>Enter your friend Names</p>
+  <input type="text" id="answer" placeholder="Enter your answer" />
+  <br />
+  <button onclick="checkAnswer()">Submit</button>
+  <div class="message" id="message">
+<label>
+  <input type="checkbox"
+   id="showpassword"
+   onclick="togglepassword()">Show pass
+<label></div>
+</div>
+
+<!-- Right side "Student Wishing You" container -->
+<div class="side-container right-container">
+  <h3>Student Wishing You</h3>
+  <button onclick="window.open('https://example.com/rightpage.html', '_blank')">Click Me</button>
+</div>
+
+<script>
+  function checkAnswer() {
+    const answer = document.getElementById('answer').value.trim().toLowerCase();
+    const message = document.getElementById('message');
+    switch(answer) {
+      case 'sneha':
+        window.location.href = 'Sneha.html';
+        break;
+      case 'gurwinder':
+        window.location.href = 'gurwinder.html';
+        break;
+      case 'kajal':
+        window.location.href = 'https://example.com/page3.html';
+        break;
+      default:
+        message.textContent = 'Incorrect answer. Please try again.';
+    }
+  }
+</script>
+
+</body>
+</html>

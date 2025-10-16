@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Security Check</title>
+<style>
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* Added background image */
+    background-image: url('ol.jpg');
+    background-size: cover; /* cover full area */
+    background-repeat: no-repeat; /* no tiling */
+    background-position: center center; /* center the image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #security-container {
+    background: rgb(238,130,238); /* pink with some transparency to see background */
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 320px;
+  }
+  input[type="password"], input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  label.show-password {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button {
+    margin-top: 20px;
+    padding: 10px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  #hint-container {
+    background: #e9ecef;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    position: relative;
+    display: none;
+    text-align: left;
+  }
+  #hint-close {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    color: #333;
+  }
+  #show-hint-btn {
+    margin-top: 12px;
+    background: #6c757d;
+  }
+  #show-hint-btn:hover {
+    background: #5a6268;
+  }
+</style>
+</head>
+<body>
+<div id="security-container">
+  <h2>Answer the question</h2>
+  <p>Please enter the name of your house in Navodaya </p>
+  <input type="password" id="password" placeholder="Enter Password" />
+  <label class="show-password">
+    <input type="checkbox" id="togglePassword" /> Show Password
+  </label>
+  <button onclick="validatePassword()">Submit</button>
+  <button id="show-hint-btn" onclick="toggleHint()">Show Hint</button>
+  <div id="hint-container">
+    <span id="hint-close" onclick="hideHint()">&times;</span>
+    <strong>Hint<br></strong> 1: Udaigiri<br>2: Shivalik<br>3: Aravali<br>4: Nilgiri.
+  </div>
+</div>
+
+<script>
+  // Toggle password visibility
+  document.getElementById('togglePassword').addEventListener('change', function() {
+    const pwdInput = document.getElementById('password');
+    pwdInput.type = this.checked ? 'text' : 'password';
+  });
+
+  function validatePassword() {
+    const input = document.getElementById('password').value;
+    const correctPassword = "Nilgiri"; // Change to your password
+    if(input === correctPassword){
+      window.location.href = "jun.html"; // Change to your target page
+    } else {
+      alert("Incorrect password, please try again.");
+      const pwdInput = document.getElementById('password');
+      pwdInput.value = "";
+      pwdInput.focus();
+    }
+  }
+
+  // Show/Hide hint
+  function toggleHint() {
+    const hint = document.getElementById('hint-container');
+    hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+  }
+  function hideHint() {
+    document.getElementById('hint-container').style.display = 'none';
+  }
+</script>
+</body>
+</html
